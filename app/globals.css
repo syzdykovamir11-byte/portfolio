@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-accent: var(--accent);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+:root {
+  --background: #0a0a0a;
+  --background-rgb: 10, 10, 10;
+  --foreground: #ededed;
+  --accent: #00ff88;
+  --accent-dim: rgba(0, 255, 136, 0.1);
+  --surface: #111111;
+  --surface-2: #1a1a1a;
+  --border: #222222;
+  --text-muted: #666666;
+}
+
+[data-theme="light"] {
+  --background: #f5f5f0;
+  --background-rgb: 245, 245, 240;
+  --foreground: #0a0a0a;
+  --accent: #00b85a;
+  --accent-dim: rgba(0, 184, 90, 0.1);
+  --surface: #ebebeb;
+  --surface-2: #e0e0e0;
+  --border: #d0d0d0;
+  --text-muted: #888888;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  * {
+    cursor: none;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), Arial, sans-serif;
+  transition: background 0.4s ease, color 0.4s ease;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--background);
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--accent);
+  border-radius: 2px;
+}
